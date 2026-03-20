@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: stayguide
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 4 -b 0.0.0.0:$PORT src.main:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: stayguide-data
+      mountPath: /home/ubuntu/touchstay_backend/src
+      sizeGB: 1
